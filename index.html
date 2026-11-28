@@ -3,801 +3,1014 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THAILAOHUB | ບໍລິການດິຈິຕອນ & ຝາກຈ່າຍຂ້າມຝັ່ງ ລາວ-ໄທ</title>
-  <meta name="description" content="ບໍລິການເຕີມແພັກເກັດເກມ ຝາກຈ່າຍເວັບນອກ PayPal ແລະ ຝາກສັ່ງສິນຄ້າໄທ Shopee Lazada ຄຳນວນເລດອັດຕະໂນມັດ ປອດໄພ ໂປ່ງໃສ" />
+  <title>THAILAOHUB | ບໍລິການຝາກສັ່ງສິນຄ້າໄທ & ຝາກຈ່າຍຂ້າມຝັ່ງ ລາວ-ໄທ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --card: #1e293b;
-      --border: #2d3748;
-      --primary: #10b981;
-      --primary-glow: rgba(16, 185, 129, 0.25);
-      --accent: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --warning: #fbbf24;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --teal: #0d9488;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Noto Sans Lao', 'Prompt', sans-serif;
-      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 60%);
+      font-family: 'Noto Sans Lao', 'Prompt', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 48px;
-      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 560px;
+    /* Navigation Bar */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 16px;
-    }
-
-    /* Top Bar */
-    header {
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 0 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #38bdf8, #10b981);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #090d16;
-      font-size: 1.1rem;
     }
 
     .brand {
-      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--text);
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--primary) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
     .brand span { color: var(--primary); }
 
-    .lang-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .lang-btn:hover { border-color: var(--accent); }
-
-    /* Live Status & Hero */
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      color: #6ee7b7;
-      margin-bottom: 12px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #10b981;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .rate-card {
-      margin-top: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.88rem;
-    }
-
-    .rate-value {
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    /* Steps Strip */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .step-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .step-num {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      font-weight: 700;
-      width: 22px;
-      height: 22px;
-      line-height: 22px;
-      border-radius: 50%;
-      margin-bottom: 4px;
-    }
-
-    /* Section Title */
-    .section-title {
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--accent);
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-
-    /* Service Cards */
-    .service-grid {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .service-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-      transition: 0.2s;
-      display: flex;
-      align-items: flex-start;
       gap: 12px;
     }
 
-    .service-card.active {
-      border-color: var(--primary);
-      background: rgba(16, 185, 129, 0.08);
-      box-shadow: 0 4px 20px var(--primary-glow);
-    }
-
-    .service-icon {
-      font-size: 1.55rem;
-      background: var(--card);
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .service-info h3 {
-      font-size: 0.98rem;
-      margin-bottom: 3px;
-    }
-
-    .service-info p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    /* Calculator */
-    .calc-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 22px;
-    }
-
-    .quick-pills {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      background: var(--card);
+    .lang-switch {
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 5px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
+      transition: 0.2s;
     }
 
-    .pill-btn:hover {
+    .lang-switch:hover {
       border-color: var(--primary);
       color: var(--primary);
     }
 
-    .form-group { margin-bottom: 14px; }
+    /* Hero Section with Friendship Bridge Line Art */
+    .hero {
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      padding: 48px 20px 56px;
+    }
 
-    label {
+    .bridge-bg {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1200px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .greeting-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 560px;
+    }
+
+    /* Rate Widget Card in Hero */
+    .rate-widget {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .rate-widget-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #34d399;
+      border-radius: 50%;
+    }
+
+    .rate-main {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .rate-sub {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* 3 Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .srv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .srv-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .srv-card.featured {
+      border-top: 4px solid var(--primary);
+    }
+
+    .srv-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .badge-main { background: #e0f2fe; color: #0369a1; }
+    .badge-std { background: #f1f5f9; color: #475569; }
+
+    .srv-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .srv-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .srv-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .srv-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+
+    .srv-card:hover .srv-cta {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Bottom Utility Grid (Tracking + Official Contact) */
+    .utility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .panel-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .track-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--primary); }
+
+    .track-output {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .channel-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .channel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .channel-row a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Interactive Service Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 500px;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .modal-head h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
       display: block;
       font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    select.input-field { appearance: auto; }
+
+    .calc-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .calc-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
-    input, textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 1rem;
-      outline: none;
-    }
-
-    input:focus, textarea:focus { border-color: var(--accent); }
-
-    .summary-panel {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 8px;
-      color: var(--muted);
-    }
-
-    .summary-row.total {
-      border-top: 1px dashed var(--border);
-      padding-top: 10px;
+    .calc-line.grand {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
       margin-top: 8px;
       margin-bottom: 0;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-dark);
     }
 
-    /* Action Buttons */
-    .btn-group {
+    .order-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
     }
 
-    .btn-submit {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 12px;
-      border-radius: 12px;
-      border: none;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
+    .btn-wa {
+      background: #16a34a;
       color: #fff;
-      transition: 0.2s;
-    }
-
-    .btn-wa { background: #22c55e; }
-    .btn-wa:hover { background: #16a34a; }
-
-    .btn-line { background: #06c755; }
-    .btn-line:hover { background: #05b34c; }
-
-    /* Trust & Official Contact Box */
-    .trust-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 22px;
-    }
-
-    .trust-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .verified-badge {
-      font-size: 0.78rem;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .contact-list {
-      display: grid;
-      gap: 8px;
-      font-size: 0.86rem;
-    }
-
-    .contact-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-      padding: 10px 12px;
+      border: none;
+      padding: 13px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .contact-item a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .mini-copy {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    .faq-box {
-      margin-top: 16px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: rgba(255,255,255,0.02);
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+    .btn-line {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
-
-    .faq-box strong { color: var(--text); }
 
     footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 20px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 24px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .utility-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.65rem; }
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <div class="brand-wrap">
-      <div class="logo-box">TL</div>
-      <div class="brand">THAILAO<span>HUB</span></div>
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark">TL</div>
+        <div>THAILAO<span>HUB</span></div>
+      </a>
+      <div class="nav-actions">
+        <button class="lang-switch" id="langBtn" onclick="toggleLang()">ภาษาไทย</button>
+      </div>
     </div>
-    <button class="lang-btn" id="langToggle" onclick="toggleLang()">🇹🇭 เปลี่ยนเป็นภาษาไทย</button>
-  </header>
+  </nav>
 
+  <!-- Hero Section with Mekong Friendship Bridge Line Art -->
   <section class="hero">
-    <div class="status-pill">
-      <span class="dot"></span>
-      <span id="statusText">ອອນລາຍພ້ອມໃຫ້ບໍລິການ (ຕອບກັບ 5-15 ນາທີ)</span>
-    </div>
-    <h1 id="heroTitle">ບໍລິການດິຈິຕອນ & ຝາກຈ່າຍຂ້າມຝັ່ງ ລາວ-ໄທ</h1>
-    <p id="heroSub">ເຕີມແພັກເກັດເກມ, ຝາກຈ່າຍເວັບນອກ (PayPal/App), ຝາກສັ່ງສິນຄ້າໄທ ໂປ່ງໃສ ກວດສອບໄດ້</p>
+    <svg class="bridge-bg" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Mekong River Waves -->
+      <path d="M0 225 Q 150 210, 300 225 T 600 225 T 900 225 T 1200 225" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M0 242 Q 150 228, 300 242 T 600 242 T 900 242 T 1200 242" stroke="#38bdf8" stroke-width="1.5"/>
+      <!-- Bridge Deck -->
+      <path d="M40 175 Q 600 125, 1160 175" stroke="#ffffff" stroke-width="3"/>
+      <path d="M40 183 Q 600 133, 1160 183" stroke="#94a3b8" stroke-width="1.5"/>
+      <!-- Bridge Pillars & Arches -->
+      <rect x="260" y="150" width="14" height="75" stroke="#ffffff" stroke-width="2"/>
+      <rect x="593" y="138" width="14" height="87" stroke="#ffffff" stroke-width="2"/>
+      <rect x="926" y="150" width="14" height="75" stroke="#ffffff" stroke-width="2"/>
+      <path d="M274 195 Q 433 145, 593 195" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M607 195 Q 766 145, 926 195" stroke="#38bdf8" stroke-width="2"/>
+      <!-- That Luang & Thai Chedi Minimal Silhouettes on Far Sides -->
+      <path d="M110 175 L125 110 L140 175 Z" stroke="#38bdf8" stroke-width="1.5"/>
+      <path d="M1060 175 L1075 115 L1090 175 Z" stroke="#38bdf8" stroke-width="1.5"/>
+    </svg>
 
-    <div class="rate-card">
-      <span id="rateLabel">💱 ເລດອັດຕະໂນມັດມື້ນີ້:</span>
-      <span class="rate-value" id="rateDisplay">ກຳລັງໂຫຼດເລດລ່າສຸດ...</span>
+    <div class="hero-inner">
+      <div>
+        <div class="greeting-tag" id="greetingTag">ສະບາຍດີ • สวัสดี — THAI-LAO CROSS-BORDER</div>
+        <h1 id="heroTitle">ບໍລິການຝາກສັ່ງສິນຄ້າໄທ & ຝາກຈ່າຍອອນລາຍຂ້າມຝັ່ງ</h1>
+        <p id="heroSub">ເຊື່ອມຕໍ່ທຸກການຊື້-ຂາຍ ແລະ ການຊຳລະເງິນລະຫວ່າງ ລາວ-ໄທ ດ້ວຍເລດອັດຕະໂນມັດທີ່ໂປ່ງໃສ ກວດສອບສະຖານະໄດ້ທຸກຂັ້ນຕອນ</p>
+      </div>
+
+      <div class="rate-widget">
+        <div class="rate-widget-top">
+          <span id="rateTitle">ອັດຕາແລກປ່ຽນມື້ນີ້</span>
+          <span class="live-indicator"><span class="live-dot"></span> LIVE</span>
+        </div>
+        <div class="rate-main" id="rateDisplay">1 THB = ... LAK</div>
+        <div class="rate-sub" id="rateNote">ອັບເດດອັດຕະໂນມັດຕາມຕະຫຼາດປະຈຳວັນ</div>
+      </div>
     </div>
   </section>
 
-  <!-- 3 Steps -->
-  <div class="steps-grid">
-    <div class="step-item">
-      <div class="step-num">1</div>
-      <div id="st1">ເລືອກບໍລິການ & ຄິດໄລ່ລາຄາ</div>
+  <!-- Main Workspace -->
+  <main class="main-wrap">
+    <div class="section-head">
+      <h2 id="srvSectionTitle">ເລືອກບໍລິການທີ່ຕ້ອງການ</h2>
+      <p id="srvSectionSub">ກົດເລືອກປະເພດບໍລິການດ້ານລຸ່ມເພື່ອໃສ່ລາຍລະອຽດ ແລະ ຄຳນວນຍອດເງິນ</p>
     </div>
-    <div class="step-item">
-      <div class="step-num">2</div>
-      <div id="st2">ກົດສົ່ງອໍເດີເຂົ້າແຊັດ</div>
-    </div>
-    <div class="step-item">
-      <div class="step-num">3</div>
-      <div id="st3">ໂອນເງິນ & ຮັບງານທັນທີ</div>
-    </div>
-  </div>
 
-  <!-- Step 1: Services -->
-  <div class="section-title" id="step1Title">1. ເລືອກປະເພດບໍລິການ</div>
-  <div class="service-grid">
-    <div class="service-card active" onclick="selectService(this, 'GAME')">
-      <div class="service-icon">🎮</div>
-      <div class="service-info">
-        <h3 id="srv1Title">ເຕີມແພັກເກັດເກມ & ບັດດິຈິຕອນ</h3>
-        <p id="srv1Desc">MLBB, Free Fire, PUBG, Roblox, ບັດເຕີມເງິນຕ່າງປະເທດ ໂອນກີບເຕີມໄດ້ເລີຍ</p>
+    <!-- 3 Prioritized Services -->
+    <div class="services-grid">
+      <!-- 1. Main Flagship: Thai Shopping -->
+      <div class="srv-card featured" onclick="openServiceModal('SHOP')">
+        <div>
+          <span class="srv-badge badge-main" id="badge1">ບໍລິການຫຼັກ</span>
+          <div class="srv-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h3 id="srv1Title">ຝາກສັ່ງສິນຄ້າຈາກຝັ່ງໄທ</h3>
+          <p id="srv1Desc">ສົ່ງລິ້ງສິນຄ້າຈາກ Shopee, Lazada ຫຼື ຮ້ານຄ້າອອນລາຍໄທ ໃຫ້ເຮົາກົດສັ່ງ ແລະ ຊຳລະເງິນແທນ ສົ່ງຮອດຈຸດຮັບຊາຍແດນ ຫຼື ຕໍ່ຂົນສົ່ງລາວ</p>
+        </div>
+        <div class="srv-cta">
+          <span id="cta1">ເລີ່ມຝາກສັ່ງສິນຄ້າ</span>
+          <span>&rarr;</span>
+        </div>
+      </div>
+
+      <!-- 2. Secondary: Global Web / PayPal / Work Apps -->
+      <div class="srv-card" onclick="openServiceModal('PAY')">
+        <div>
+          <span class="srv-badge badge-std" id="badge2">ຝາກຊຳລະ</span>
+          <div class="srv-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3 id="srv2Title">ຝາກຈ່າຍເວັບນອກ & ແອັບເຮັດວຽກ</h3>
+          <p id="srv2Desc">ຊຳລະຄ່າບໍລິການຜ່ານ PayPal ຫຼື ບັດວີຊ່າໄທ ເຊັ່ນ Canva Pro, ຊື້ແອັບ, ຈ່າຍຄ່າໂດເມນ ຫຼື ສັ່ງເຄື່ອງຈາກເວັບຕ່າງປະເທດ</p>
+        </div>
+        <div class="srv-cta">
+          <span id="cta2">ຄຳນວນຍອດຝາກຈ່າຍ</span>
+          <span>&rarr;</span>
+        </div>
+      </div>
+
+      <!-- 3. Supporting: Game Top-up -->
+      <div class="srv-card" onclick="openServiceModal('GAME')">
+        <div>
+          <span class="srv-badge badge-std" id="badge3">ບໍລິການເສີມ</span>
+          <div class="srv-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+          </div>
+          <h3 id="srv3Title">ເຕີມແພັກເກັດເກມອອນລາຍ</h3>
+          <p id="srv3Desc">ເຕີມເກມຍອດນິຍົມ Free Fire, Mobile Legends (MLBB), PUBG Mobile, Roblox ດ້ວຍລະບົບໂອນກີບສະດວກ</p>
+        </div>
+        <div class="srv-cta">
+          <span id="cta3">ເລືອກເກມທີ່ຕ້ອງການເຕີມ</span>
+          <span>&rarr;</span>
+        </div>
       </div>
     </div>
 
-    <div class="service-card" onclick="selectService(this, 'PAYPAL')">
-      <div class="service-icon">💳</div>
-      <div class="service-info">
-        <h3 id="srv2Title">ຝາກຈ່າຍເວັບນອກ / PayPal / ແອັບພຣີມຽມ</h3>
-        <p id="srv2Desc">YouTube Premium, Netflix, Canva, ChatGPT ຫຼື ຈ່າຍບິນຜ່ານ PayPal / ບັດວີຊ່າໄທ</p>
+    <!-- Bottom Grid: Order Tracking & Official Contacts -->
+    <div class="utility-grid">
+      <div class="panel-box">
+        <h3 id="trackTitle">ກວດສອບສະຖານະອໍເດີ</h3>
+        <p id="trackSub">ລະບຸລະຫັດອໍເດີ (ເຊັ່ນ TLH-1234) ເພື່ອກວດສອບຄວາມຄືບໜ້າລ່າສຸດ</p>
+        <div class="track-form">
+          <input type="text" id="trackInput" class="input-field" placeholder="TLH-XXXX" style="text-transform: uppercase;" />
+          <button type="button" class="btn-primary" id="trackBtn" onclick="checkOrderStatus()">ກວດສອບ</button>
+        </div>
+        <div class="track-output" id="trackResult"></div>
+      </div>
+
+      <div class="panel-box">
+        <h3 id="contactTitle">ຊ່ອງທາງຕິດຕໍ່ທາງການ</h3>
+        <p id="contactSub">ສອບຖາມຂໍ້ມູນເພີ່ມເຕີມ ຫຼື ຕິດຕໍ່ຜູ້ດູແລໂດຍກົງຜ່ານຊ່ອງທາງດ້ານລຸ່ມ</p>
+        <div class="channel-list">
+          <div class="channel-row">
+            <span>WhatsApp: <strong>+66 63-149-1193</strong></span>
+            <a href="https://wa.me/66631491193" target="_blank">Chat &rarr;</a>
+          </div>
+          <div class="channel-row">
+            <span>LINE Official / ID: <strong>werfot11</strong></span>
+            <a href="https://line.me/ti/p/~werfot11" target="_blank">Add LINE &rarr;</a>
+          </div>
+          <div class="channel-row">
+            <span>Instagram: <strong>@dee__wb</strong></span>
+            <a href="https://instagram.com/dee__wb" target="_blank">Visit &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
+  </main>
 
-    <div class="service-card" onclick="selectService(this, 'SHOP')">
-      <div class="service-icon">🛍️</div>
-      <div class="service-info">
-        <h3 id="srv3Title">ຝາກກົດສັ່ງສິນຄ້າຝັ່ງໄທ (Shopee / Lazada)</h3>
-        <p id="srv3Desc">ສົ່ງລິ້ງສິນຄ້າໃຫ້ເຮົາກົດສັ່ງ ຈ່າຍເປັນເງິນກີບ ສົ່ງຮອດຈຸດຮັບພັດສະດຸຊາຍແດນ ຫຼື ຝັ່ງລາວ</p>
+  <!-- Service Action Modal (Opens when user clicks a service) -->
+  <div class="modal-backdrop" id="serviceModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">ຝາກສັ່ງສິນຄ້າຈາກຝັ່ງໄທ</h3>
+          <span style="font-size: 0.8rem; color: var(--muted);" id="modalSubtitle">ກະລຸນາໃສ່ຂໍ້ມູນເພື່ອຄຳນວນຍອດໂອນ</span>
+        </div>
+        <button class="close-btn" onclick="closeServiceModal()">&times;</button>
       </div>
-    </div>
-  </div>
 
-  <!-- Step 2: Calculator -->
-  <div class="section-title" id="step2Title">2. ຄຳນວນລາຄາ & ໃສ່ລາຍລະອຽດ</div>
-  <div class="calc-box">
-    <div class="quick-pills">
-      <button type="button" class="pill-btn" onclick="setQuickAmount(100)">100 ฿</button>
-      <button type="button" class="pill-btn" onclick="setQuickAmount(300)">300 ฿</button>
-      <button type="button" class="pill-btn" onclick="setQuickAmount(500)">500 ฿</button>
-      <button type="button" class="pill-btn" onclick="setQuickAmount(1000)">1,000 ฿</button>
-    </div>
+      <!-- Dynamic Service Specific Fields -->
+      <div id="dynamicFields"></div>
 
-    <div class="form-group">
-      <label id="lblAmount" for="thbInput">ຍອດເງິນຕົ້ນທາງ (ເປັນເງິນບາດ THB)</label>
-      <input type="number" id="thbInput" placeholder="ເຊັ່ນ: 300" min="1" oninput="calculatePrice()" />
-    </div>
-
-    <div class="form-group">
-      <label id="lblDetail" for="orderDetail">ລາຍລະອຽດອໍເດີ (ID ເກມ / ລິ້ງສິນຄ້າ / ອີເມວ PayPal)</label>
-      <textarea id="orderDetail" rows="2" placeholder="ລະບຸ ID ຫຼື ລິ້ງທີ່ຕ້ອງການໃຫ້ດຳເນີນການ..."></textarea>
-    </div>
-
-    <div class="summary-panel">
-      <div class="summary-row">
-        <span id="lblBase">ຍອດສິນຄ້າ/ບໍລິການ (THB):</span>
-        <span id="valBase">0 THB</span>
+      <!-- Amount Input -->
+      <div class="field-group">
+        <label id="lblThbAmount" for="thbInput">ຍອດເງິນຕົ້ນທາງ (ເງິນບາດ THB)</label>
+        <input type="number" id="thbInput" class="input-field" placeholder="0.00" min="1" oninput="calculateModalPrice()" />
       </div>
-      <div class="summary-row">
-        <span id="lblFee">ຄ່າບໍລິການ (Service Fee):</span>
-        <span id="valFee">0 THB</span>
-      </div>
-      <div class="summary-row">
-        <span id="lblTotalThb">ລວມທັງໝົດ (THB):</span>
-        <span id="valTotalThb">0 THB</span>
-      </div>
-      <div class="summary-row total">
-        <span id="lblTotalLak">ຍອດໂອນເງິນກີບ (LAK):</span>
-        <span id="valTotalLak">0 LAK</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- Step 3: Submit Order -->
-  <div class="section-title" id="step3Title">3. ກົດສົ່ງອໍເດີເພື່ອຮັບເລກບັນຊີໂອນເງິນ</div>
-  <div class="btn-group">
-    <button class="btn-submit btn-wa" onclick="sendOrder('whatsapp')">
-      <span>💬</span> <span id="btnWaText">ສັ່ງຜ່ານ WhatsApp</span>
-    </button>
-    <button class="btn-submit btn-line" onclick="sendOrder('line')">
-      <span>🟢</span> <span id="btnLineText">ສັ່ງຜ່ານ LINE</span>
-    </button>
-  </div>
-
-  <!-- Trust & Transparency Section -->
-  <div class="trust-card">
-    <div class="trust-header">
-      <strong id="trustTitle">🛡️ ຊ່ອງທາງຕິດຕໍ່ & ຢືນຢັນຕົວຕົນຜູ້ດູແລ</strong>
-      <span class="verified-badge">Verified Admin</span>
-    </div>
-
-    <div class="contact-list">
-      <div class="contact-item">
-        <span>📱 WhatsApp: <strong>+66 63-149-1193</strong></span>
-        <a href="https://wa.me/66631491193" target="_blank">ແຊັດເລີຍ ↗</a>
+      <!-- Live Calculation Summary -->
+      <div class="calc-summary">
+        <div class="calc-line">
+          <span id="lblSummaryRate">ເລດຄຳນວນ:</span>
+          <span id="valSummaryRate">1 THB = 685 LAK</span>
+        </div>
+        <div class="calc-line">
+          <span id="lblSummaryBase">ຍອດສິນຄ້າ/ບໍລິການ:</span>
+          <span id="valSummaryBase">0 THB</span>
+        </div>
+        <div class="calc-line">
+          <span id="lblSummaryFee">ຄ່າບໍລິການ:</span>
+          <span id="valSummaryFee">0 THB</span>
+        </div>
+        <div class="calc-line grand">
+          <span id="lblSummaryLak">ຍອດຊຳລະເງິນກີບ (LAK):</span>
+          <span id="valSummaryLak">0 LAK</span>
+        </div>
       </div>
-      <div class="contact-item">
-        <span>🟢 LINE ID: <strong>werfot11</strong></span>
-        <button class="mini-copy" id="copyLineBtn" onclick="copyText('werfot11', 'copyLineBtn')">ຄັດລອກ ID</button>
-      </div>
-      <div class="contact-item">
-        <span>📸 Instagram: <strong>@dee__wb</strong></span>
-        <a href="https://instagram.com/dee__wb" target="_blank">ເບິ່ງໂປຣໄຟລ໌ ↗</a>
-      </div>
-    </div>
 
-    <div class="faq-box" id="faqText">
-      <strong>📌 ໝາຍເຫດຄວາມປອດໄພ:</strong> ກະລຸນາກວດສອບຊື່ບັນຊີ ແລະ ຕິດຕໍ່ຜ່ານ 3 ຊ່ອງທາງຫຼັກດ້ານເທິງເທົ່ານັ້ນ. ລະບົບຄຳນວນເລດອ້າງອີງຕາມອັດຕາແລກປ່ຽນປະຈຳວັນ ພ້ອມສ່ວນຕ່າງການໂອນຂ້າມປະເທດຮຽບຮ້ອຍແລ້ວ ບໍ່ມີບວກເພີ່ມພາຍຫຼັງ.
+      <div class="order-actions">
+        <button type="button" class="btn-wa" id="btnSendWa" onclick="submitOrder('whatsapp')">ສົ່ງອໍເດີ WhatsApp</button>
+        <button type="button" class="btn-line" id="btnSendLine" onclick="submitOrder('line')">ສົ່ງອໍເດີ LINE</button>
+      </div>
     </div>
   </div>
 
   <footer>
-    THAILAOHUB © 2026 • Operated by @dee__wb • Cross-Border Digital Service
+    THAILAOHUB © 2026 • Cross-Border Commerce & Digital Payment Service
   </footer>
-</div>
 
-<script>
-  // ==========================================
-  // ⚙️ ระบบดึงเรตเงินอัตโนมัติ + กันขาดทุน 3.5%
-  // ==========================================
-  const SYSTEM = {
-    SPREAD_PERCENT: 0.035,   // บวกส่วนต่างกันขาดทุนเรตผันผวน +3.5% อัตโนมัติ
-    FALLBACK_RATE: 685,      // เรตสำรองกรณีเน็ตช้า/API ล่ม (ตั้งเผื่อไว้ปลอดภัย)
-    CURRENT_RATE: 685,
-    WHATSAPP: "66631491193",
-    LINE_ID: "werfot11",
-    IG_HANDLE: "dee__wb"
-  };
+  <script>
+    // วาง Google Apps Script URL ของคุณตรงนี้
+    const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
 
-  let currentLang = 'lo';
-  let selectedServiceKey = 'GAME';
+    const SYSTEM = {
+      SPREAD: 0.035,
+      RATE: 685,
+      WHATSAPP: "66631491193",
+      LINE_ID: "werfot11"
+    };
 
-  const I18N = {
-    lo: {
-      toggle: "🇹🇭 เปลี่ยนเป็นภาษาไทย",
-      statusText: "ອອນລາຍພ້ອມໃຫ້ບໍລິການ (ຕອບກັບ 5-15 ນາທີ)",
-      heroTitle: "ບໍລິການດິຈິຕອນ & ຝາກຈ່າຍຂ້າມຝັ່ງ ລາວ-ໄທ",
-      heroSub: "ເຕີມແພັກເກັດເກມ, ຝາກຈ່າຍເວັບນອກ (PayPal/App), ຝາກສັ່ງສິນຄ້າໄທ ໂປ່ງໃສ ກວດສອບໄດ້",
-      rateLabel: "💱 ເລດອັດຕະໂນມັດມື້ນີ້:",
-      st1: "ເລືອກບໍລິການ & ຄິດໄລ່ລາຄາ",
-      st2: "ກົດສົ່ງອໍເດີເຂົ້າແຊັດ",
-      st3: "ໂອນເງິນ & ຮັບງານທັນທີ",
-      step1Title: "1. ເລືອກປະເພດບໍລິການ",
-      srv1Title: "ເຕີມແພັກເກັດເກມ & ບັດດິຈິຕອນ",
-      srv1Desc: "MLBB, Free Fire, PUBG, Roblox, ບັດເຕີມເງິນຕ່າງປະເທດ ໂອນກີບເຕີມໄດ້ເລີຍ",
-      srv2Title: "ຝາກຈ່າຍເວັບນອກ / PayPal / ແອັບພຣີມຽມ",
-      srv2Desc: "YouTube Premium, Netflix, Canva, ChatGPT ຫຼື ຈ່າຍບິນຜ່ານ PayPal / ບັດວີຊ່າໄທ",
-      srv3Title: "ຝາກກົດສັ່ງສິນຄ້າຝັ່ງໄທ (Shopee / Lazada)",
-      srv3Desc: "ສົ່ງລິ້ງສິນຄ້າໃຫ້ເຮົາກົດສັ່ງ ຈ່າຍເປັນເງິນກີບ ສົ່ງຮອດຈຸດຮັບພັດສະດຸຊາຍແດນ ຫຼື ຝັ່ງລາວ",
-      step2Title: "2. ຄຳນວນລາຄາ & ໃສ່ລາຍລະອຽດ",
-      lblAmount: "ຍອດເງິນຕົ້ນທາງ (ເປັນເງິນບາດ THB)",
-      lblDetail: "ລາຍລະອຽດອໍເດີ (ID ເກມ / ລິ້ງສິນຄ້າ / ອີເມວ PayPal)",
-      lblBase: "ຍອດສິນຄ້າ/ບໍລິການ (THB):",
-      lblFee: "ຄ່າບໍລິການ (Service Fee):",
-      lblTotalThb: "ລວມທັງໝົດ (THB):",
-      lblTotalLak: "ຍອດໂອນເງິນກີບ (LAK):",
-      step3Title: "3. ກົດສົ່ງອໍເດີເພື່ອຮັບເລກບັນຊີໂອນເງິນ",
-      btnWaText: "ສັ່ງຜ່ານ WhatsApp",
-      btnLineText: "ສັ່ງຜ່ານ LINE",
-      trustTitle: "🛡️ ຊ່ອງທາງຕິດຕໍ່ & ຢືນຢັນຕົວຕົນຜູ້ດູແລ",
-      copyBtn: "ຄັດລອກ ID",
-      copied: "ຄັດລອກແລ້ວ!",
-      faqText: "<strong>📌 ໝາຍເຫດຄວາມປອດໄພ:</strong> ກະລຸນາກວດສອບຊື່ບັນຊີ ແລະ ຕິດຕໍ່ຜ່ານ 3 ຊ່ອງທາງຫຼັກດ້ານເທິງເທົ່ານັ້ນ. ລະບົບຄຳນວນເລດອ້າງອີງຕາມອັດຕາແລກປ່ຽນປະຈຳວັນ ພ້ອມສ່ວນຕ່າງການໂອນຂ້າມປະເທດຮຽບຮ້ອຍແລ້ວ ບໍ່ມີບວກເພີ່ມພາຍຫຼັງ.",
-      alertEmpty: "ກະລຸນາໃສ່ຍອດເງິນບາດກ່ອນກົດສັ່ງຊື້!",
-      lineCopiedNotice: "ຄັດລອກຂໍ້ຄວາມອໍເດີ ແລະ LINE ID (werfot11) ແລ້ວ! ກຳລັງເປີດແອັບ LINE..."
-    },
-    th: {
-      toggle: "🇱🇦 ປ່ຽນເປັນພາສາລາວ",
-      statusText: "ออนไลน์พร้อมให้บริการ (ตอบกลับเฉลี่ย 5-15 นาที)",
-      heroTitle: "บริการดิจิทัล & ฝากจ่ายข้ามฝั่ง ไทย-ลาว",
-      heroSub: "เติมแพ็กเกจเกม, ฝากจ่ายเว็บนอก (PayPal/App), ฝากสั่งสินค้าไทย โปร่งใส ตรวจสอบได้",
-      rateLabel: "💱 เรตอัตโนมัติวันนี้:",
-      st1: "เลือกบริการ & คำนวณราคา",
-      st2: "กดส่งออเดอร์เข้าแชท",
-      st3: "โอนเงิน & รับงานทันที",
-      step1Title: "1. เลือกประเภทบริการ",
-      srv1Title: "เติมแพ็กเกจเกม & บัตรดิจิทัล",
-      srv1Desc: "MLBB, Free Fire, PUBG, Roblox, บัตรเติมเงินต่างประเทศ โอนกีบเติมได้ทันที",
-      srv2Title: "ฝากจ่ายเว็บนอก / PayPal / แอปพรีเมียม",
-      srv2Desc: "YouTube Premium, Netflix, Canva, ChatGPT หรือจ่ายบิลผ่าน PayPal / บัตรวีซ่าไทย",
-      srv3Title: "ฝากกดสั่งสินค้าฝั่งไทย (Shopee / Lazada)",
-      srv3Desc: "ส่งลิงก์สินค้าให้เรากดสั่ง จ่ายเป็นเงินกีบ ส่งถึงจุดรับพัสดุชายแดน หรือส่งต่อฝั่งลาว",
-      step2Title: "2. คำนวณราคา & ใส่รายละเอียด",
-      lblAmount: "ยอดเงินต้นทาง (เป็นเงินบาท THB)",
-      lblDetail: "รายละเอียดออเดอร์ (ID เกม / ลิงก์สินค้า / อีเมล PayPal)",
-      lblBase: "ยอดสินค้า/บริการ (THB):",
-      lblFee: "ค่าบริการ (Service Fee):",
-      lblTotalThb: "รวมทั้งหมด (THB):",
-      lblTotalLak: "ยอดโอนเงินกีบ (LAK):",
-      step3Title: "3. กดส่งออเดอร์เพื่อรับเลขบัญชีโอนเงิน",
-      btnWaText: "สั่งผ่าน WhatsApp",
-      btnLineText: "สั่งผ่าน LINE",
-      trustTitle: "🛡️ ช่องทางติดต่อ & ยืนยันตัวตนผู้ดูแล",
-      copyBtn: "คัดลอก ID",
-      copied: "คัดลอกแล้ว!",
-      faqText: "<strong>📌 หมายเหตุความปลอดภัย:</strong> กรุณาติดต่อผ่าน 3 ช่องทางหลักด้านบนเท่านั้น ระบบคำนวณเรตอ้างอิงตามอัตราแลกเปลี่ยนประจำวันพร้อมส่วนต่างการโอนข้ามประเทศเรียบร้อยแล้ว ไม่มีบวกเพิ่มภายหลัง",
-      alertEmpty: "กรุณาใส่ยอดเงินบาทก่อนกดสั่งซื้อ!",
-      lineCopiedNotice: "คัดลอกข้อความออเดอร์ และ LINE ID (werfot11) แล้ว! กำลังเปิดแอป LINE..."
-    }
-  };
+    let lang = 'lo';
+    let activeService = 'SHOP';
 
-  // ดึงเรตเงินจริง THB -> LAK อัตโนมัติ + บวก Spread 3.5%
-  async function fetchLiveRate() {
-    try {
-      const res = await fetch('https://open.er-api.com/v6/latest/THB');
-      const data = await res.json();
-      if (data && data.rates && data.rates.LAK) {
-        const marketRate = data.rates.LAK;
-        // ปัดขึ้นเป็นจำนวนเต็มเพื่อความปลอดภัยและอ่านง่าย
-        SYSTEM.CURRENT_RATE = Math.ceil(marketRate * (1 + SYSTEM.SPREAD_PERCENT));
+    const TEXT = {
+      lo: {
+        langBtn: "ภาษาไทย",
+        greetingTag: "ສະບາຍດີ • สวัสดี — THAI-LAO CROSS-BORDER",
+        heroTitle: "ບໍລິການຝາກສັ່ງສິນຄ້າໄທ & ຝາກຈ່າຍອອນລາຍຂ້າມຝັ່ງ",
+        heroSub: "ເຊື່ອມຕໍ່ທຸກການຊື້-ຂາຍ ແລະ ການຊຳລະເງິນລະຫວ່າງ ລາວ-ໄທ ດ້ວຍເລດອັດຕະໂນມັດທີ່ໂປ່ງໃສ ກວດສອບສະຖານະໄດ້ທຸກຂັ້ນຕອນ",
+        rateTitle: "ອັດຕາແລກປ່ຽນມື້ນີ້",
+        rateNote: "ອັບເດດອັດຕະໂນມັດຕາມຕະຫຼາດປະຈຳວັນ",
+        srvSectionTitle: "ເລືອກບໍລິການທີ່ຕ້ອງການ",
+        srvSectionSub: "ກົດເລືອກປະເພດບໍລິການດ້ານລຸ່ມເພື່ອໃສ່ລາຍລະອຽດ ແລະ ຄຳນວນຍອດເງິນ",
+        badge1: "ບໍລິການຫຼັກ",
+        srv1Title: "ຝາກສັ່ງສິນຄ້າຈາກຝັ່ງໄທ",
+        srv1Desc: "ສົ່ງລິ້ງສິນຄ້າຈາກ Shopee, Lazada ຫຼື ຮ້ານຄ້າອອນລາຍໄທ ໃຫ້ເຮົາກົດສັ່ງ ແລະ ຊຳລະເງິນແທນ ສົ່ງຮອດຈຸດຮັບຊາຍແດນ ຫຼື ຕໍ່ຂົນສົ່ງລາວ",
+        cta1: "ເລີ່ມຝາກສັ່ງສິນຄ້າ",
+        badge2: "ຝາກຊຳລະ",
+        srv2Title: "ຝາກຈ່າຍເວັບນອກ & ແອັບເຮັດວຽກ",
+        srv2Desc: "ຊຳລະຄ່າບໍລິການຜ່ານ PayPal ຫຼື ບັດວີຊ່າໄທ ເຊັ່ນ Canva Pro, ຊື້ແອັບ, ຈ່າຍຄ່າໂດເມນ ຫຼື ສັ່ງເຄື່ອງຈາກເວັບຕ່າງປະເທດ",
+        cta2: "ຄຳນວນຍອດຝາກຈ່າຍ",
+        badge3: "ບໍລິການເສີມ",
+        srv3Title: "ເຕີມແພັກເກັດເກມອອນລາຍ",
+        srv3Desc: "ເຕີມເກມຍອດນິຍົມ Free Fire, Mobile Legends (MLBB), PUBG Mobile, Roblox ດ້ວຍລະບົບໂອນກີບສະດວກ",
+        cta3: "ເລືອກເກມທີ່ຕ້ອງການເຕີມ",
+        trackTitle: "ກວດສອບສະຖານະອໍເດີ",
+        trackSub: "ລະບຸລະຫັດອໍເດີ (ເຊັ່ນ TLH-1234) ເພື່ອກວດສອບຄວາມຄືບໜ້າລ່າສຸດ",
+        trackBtn: "ກວດສອບ",
+        contactTitle: "ຊ່ອງທາງຕິດຕໍ່ທາງການ",
+        contactSub: "ສອບຖາມຂໍ້ມູນເພີ່ມເຕີມ ຫຼື ຕິດຕໍ່ຜູ້ດູແລໂດຍກົງຜ່ານຊ່ອງທາງດ້ານລຸ່ມ",
+        lblThbAmount: "ຍອດເງິນຕົ້ນທາງ (ເງິນບາດ THB)",
+        lblSummaryRate: "ເລດຄຳນວນ:",
+        lblSummaryBase: "ຍອດສິນຄ້າ/ບໍລິການ:",
+        lblSummaryFee: "ຄ່າບໍລິການ:",
+        lblSummaryLak: "ຍອດຊຳລະເງິນກີບ (LAK):",
+        btnSendWa: "ສົ່ງອໍເດີ WhatsApp",
+        btnSendLine: "ສົ່ງອໍເດີ LINE",
+        alertEmpty: "ກະລຸນາໃສ່ຍອດເງິນບາດກ່ອນກົດສົ່ງອໍເດີ"
+      },
+      th: {
+        langBtn: "ພາສາລາວ",
+        greetingTag: "ສະບາຍດີ • สวัสดี — THAI-LAO CROSS-BORDER",
+        heroTitle: "บริการฝากสั่งสินค้าไทย & ฝากจ่ายออนไลน์ข้ามฝั่ง",
+        heroSub: "เชื่อมต่อทุกการซื้อ-ขาย และการชำระเงินระหว่าง ไทย-ลาว ด้วยเรตอัตโนมัติที่โปร่งใส ตรวจสอบสถานะได้ทุกขั้นตอน",
+        rateTitle: "อัตราแลกเปลี่ยนวันนี้",
+        rateNote: "อัปเดตอัตโนมัติตามตลาดประจำวัน",
+        srvSectionTitle: "เลือกบริการที่ต้องการ",
+        srvSectionSub: "กดเลือกประเภทบริการด้านล่างเพื่อใส่รายละเอียดและคำนวณยอดเงิน",
+        badge1: "บริการหลัก",
+        srv1Title: "ฝากสั่งสินค้าจากฝั่งไทย",
+        srv1Desc: "ส่งลิงก์สินค้าจาก Shopee, Lazada หรือร้านค้าออนไลน์ไทย ให้เรากดสั่งและชำระเงินแทน ส่งถึงจุดรับชายแดนหรือต่อขนส่งฝั่งลาว",
+        cta1: "เริ่มฝากสั่งสินค้า",
+        badge2: "ฝากชำระ",
+        srv2Title: "ฝากจ่ายเว็บนอก & แอปทำงาน",
+        srv2Desc: "ชำระค่าบริการผ่าน PayPal หรือบัตรวีซ่าไทย เช่น Canva Pro, ซื้อแอป, จ่ายค่าโดเมน หรือสั่งสินค้าจากเว็บไซต์ต่างประเทศ",
+        cta2: "คำนวณยอดฝากจ่าย",
+        badge3: "บริการเสริม",
+        srv3Title: "เติมแพ็กเกจเกมออนไลน์",
+        srv3Desc: "เติมเกมยอดนิยม Free Fire, Mobile Legends (MLBB), PUBG Mobile, Roblox ด้วยระบบโอนเงินกีบที่สะดวกรวดเร็ว",
+        cta3: "เลือกเกมที่ต้องการเติม",
+        trackTitle: "ตรวจสอบสถานะออเดอร์",
+        trackSub: "ระบุรหัสออเดอร์ (เช่น TLH-1234) เพื่อตรวจสอบความคืบหน้าล่าสุด",
+        trackBtn: "ตรวจสอบ",
+        contactTitle: "ช่องทางติดต่อทางการ",
+        contactSub: "สอบถามข้อมูลเพิ่มเติม หรือติดต่อผู้ดูแลโดยตรงผ่านช่องทางด้านล่าง",
+        lblThbAmount: "ยอดเงินต้นทาง (เงินบาท THB)",
+        lblSummaryRate: "เรตคำนวณ:",
+        lblSummaryBase: "ยอดสินค้า/บริการ:",
+        lblSummaryFee: "ค่าบริการ:",
+        lblSummaryLak: "ยอดชำระเงินกีบ (LAK):",
+        btnSendWa: "ส่งออเดอร์ WhatsApp",
+        btnSendLine: "ส่งออเดอร์ LINE",
+        alertEmpty: "กรุณาใส่ยอดเงินบาทก่อนกดส่งออเดอร์"
       }
-    } catch (err) {
-      SYSTEM.CURRENT_RATE = SYSTEM.FALLBACK_RATE;
-    }
-    updateRateUI();
-    calculatePrice();
-  }
+    };
 
-  function updateRateUI() {
-    document.getElementById('rateDisplay').innerText = `1 THB = ${SYSTEM.CURRENT_RATE.toLocaleString()} LAK`;
-  }
-
-  function toggleLang() {
-    currentLang = currentLang === 'lo' ? 'th' : 'lo';
-    const t = I18N[currentLang];
-    document.getElementById('langToggle').innerText = t.toggle;
-    document.getElementById('statusText').innerText = t.statusText;
-    document.getElementById('heroTitle').innerText = t.heroTitle;
-    document.getElementById('heroSub').innerText = t.heroSub;
-    document.getElementById('rateLabel').innerText = t.rateLabel;
-    document.getElementById('st1').innerText = t.st1;
-    document.getElementById('st2').innerText = t.st2;
-    document.getElementById('st3').innerText = t.st3;
-    document.getElementById('step1Title').innerText = t.step1Title;
-    document.getElementById('srv1Title').innerText = t.srv1Title;
-    document.getElementById('srv1Desc').innerText = t.srv1Desc;
-    document.getElementById('srv2Title').innerText = t.srv2Title;
-    document.getElementById('srv2Desc').innerText = t.srv2Desc;
-    document.getElementById('srv3Title').innerText = t.srv3Title;
-    document.getElementById('srv3Desc').innerText = t.srv3Desc;
-    document.getElementById('step2Title').innerText = t.step2Title;
-    document.getElementById('lblAmount').innerText = t.lblAmount;
-    document.getElementById('lblDetail').innerText = t.lblDetail;
-    document.getElementById('lblBase').innerText = t.lblBase;
-    document.getElementById('lblFee').innerText = t.lblFee;
-    document.getElementById('lblTotalThb').innerText = t.lblTotalThb;
-    document.getElementById('lblTotalLak').innerText = t.lblTotalLak;
-    document.getElementById('step3Title').innerText = t.step3Title;
-    document.getElementById('btnWaText').innerText = t.btnWaText;
-    document.getElementById('btnLineText').innerText = t.btnLineText;
-    document.getElementById('trustTitle').innerText = t.trustTitle;
-    document.getElementById('copyLineBtn').innerText = t.copyBtn;
-    document.getElementById('faqText').innerHTML = t.faqText;
-  }
-
-  function selectService(el, key) {
-    document.querySelectorAll('.service-card').forEach(c => c.classList.remove('active'));
-    el.classList.add('active');
-    selectedServiceKey = key;
-  }
-
-  function setQuickAmount(val) {
-    document.getElementById('thbInput').value = val;
-    calculatePrice();
-  }
-
-  function calculatePrice() {
-    const base = parseFloat(document.getElementById('thbInput').value) || 0;
-    if (base <= 0) {
-      document.getElementById('valBase').innerText = "0 THB";
-      document.getElementById('valFee').innerText = "0 THB";
-      document.getElementById('valTotalThb').innerText = "0 THB";
-      document.getElementById('valTotalLak').innerText = "0 LAK";
-      return null;
+    async function loadRate() {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/THB');
+        const json = await res.json();
+        if (json && json.rates && json.rates.LAK) {
+          SYSTEM.RATE = Math.ceil(json.rates.LAK * (1 + SYSTEM.SPREAD));
+        }
+      } catch (e) {}
+      document.getElementById('rateDisplay').innerText = `1 THB = ${SYSTEM.RATE.toLocaleString()} LAK`;
+      document.getElementById('valSummaryRate').innerText = `1 THB = ${SYSTEM.RATE.toLocaleString()} LAK`;
     }
 
-    let fee = 0;
-    if (base <= 300) {
-      fee = 25;
-    } else if (base <= 1000) {
-      fee = 45;
-    } else {
-      fee = Math.ceil(base * 0.05);
+    function toggleLang() {
+      lang = lang === 'lo' ? 'th' : 'lo';
+      const t = TEXT[lang];
+      Object.keys(t).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = t[id];
+      });
     }
 
-    const totalThb = base + fee;
-    const rawLak = totalThb * SYSTEM.CURRENT_RATE;
-    const totalLak = Math.ceil(rawLak / 1000) * 1000;
+    function openServiceModal(type) {
+      activeService = type;
+      const box = document.getElementById('dynamicFields');
+      const title = document.getElementById('modalTitle');
+      const sub = document.getElementById('modalSubtitle');
 
-    document.getElementById('valBase').innerText = `${base.toLocaleString()} THB`;
-    document.getElementById('valFee').innerText = `${fee.toLocaleString()} THB`;
-    document.getElementById('valTotalThb').innerText = `${totalThb.toLocaleString()} THB`;
-    document.getElementById('valTotalLak').innerText = `${totalLak.toLocaleString()} LAK`;
+      if (type === 'SHOP') {
+        title.innerText = lang === 'lo' ? "ຝາກສັ່ງສິນຄ້າຈາກຝັ່ງໄທ (Shopee / Lazada)" : "ฝากสั่งสินค้าจากฝั่งไทย (Shopee / Lazada)";
+        sub.innerText = lang === 'lo' ? "ວາງລິ້ງສິນຄ້າ ແລະ ລະບຸຈຸດຮັບພັດສະດຸ" : "วางลิงก์สินค้าและระบุจุดรับพัสดุ";
+        box.innerHTML = `
+          <div class="field-group">
+            <label>${lang === 'lo' ? 'ລິ້ງສິນຄ້າ (Shopee / Lazada / TikTok)' : 'ลิงก์สินค้า (Shopee / Lazada / TikTok)'}</label>
+            <input type="url" id="dynField1" class="input-field" placeholder="https://..." />
+          </div>
+          <div class="field-group">
+            <label>${lang === 'lo' ? 'ຕົວເລືອກສິນຄ້າ & ບ່ອນຮັບເຄື່ອງ' : 'ตัวเลือกสินค้า (สี/ไซส์) และจุดรับพัสดุ'}</label>
+            <input type="text" id="dynField2" class="input-field" placeholder="${lang === 'lo' ? 'ເຊັ່ນ: ສີດຳ 1 ອັນ / ຮັບຢູ່ໜອງຄາຍ' : 'เช่น สีดำ 1 ชิ้น / รับที่จุดรับหนองคาย'}" />
+          </div>
+        `;
+      } else if (type === 'PAY') {
+        title.innerText = lang === 'lo' ? "ຝາກຈ່າຍເວັບນອກ & ແອັບເຮັດວຽກ" : "ฝากจ่ายเว็บนอก & แอปทำงาน";
+        sub.innerText = lang === 'lo' ? "ລະບຸເວັບໄຊ ຫຼື ບໍລິການທີ່ຕ້ອງການໃຫ້ຊຳລະ" : "ระบุเว็บไซต์หรือบริการที่ต้องการให้ชำระ";
+        box.innerHTML = `
+          <div class="field-group">
+            <label>${lang === 'lo' ? 'ປະເພດການຊຳລະ' : 'ประเภทการชำระ'}</label>
+            <select id="dynField1" class="input-field">
+              <option value="PayPal Payment">PayPal Payment (ฝากจ่ายผ่าน PayPal)</option>
+              <option value="Canva / Work App">Canva Pro / แอปทำงาน (ชำระผ่านบัตรไทย)</option>
+              <option value="Global Website">สั่งซื้อสินค้า / บริการเว็บต่างประเทศ</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>${lang === 'lo' ? 'ລິ້ງຊຳລະເງິນ ຫຼື ອີເມວບັນຊີ' : 'ลิงก์ชำระเงิน หรือ อีเมลบัญชีปลายทาง'}</label>
+            <input type="text" id="dynField2" class="input-field" placeholder="example@email.com / https://..." />
+          </div>
+        `;
+      } else {
+        title.innerText = lang === 'lo' ? "ເຕີມແພັກເກັດເກມອອນລາຍ" : "เติมแพ็กเกจเกมออนไลน์";
+        sub.innerText = lang === 'lo' ? "ເລືອກເກມ ແລະ ໃສ່ UID ໃຫ້ຖືກຕ້ອງ" : "เลือกเกมและระบุ UID ให้ถูกต้อง";
+        box.innerHTML = `
+          <div class="field-group">
+            <label>${lang === 'lo' ? 'ເລືອກເກມ' : 'เลือกเกมที่ต้องการเติม'}</label>
+            <select id="dynField1" class="input-field">
+              <option value="Free Fire">Free Fire (UID)</option>
+              <option value="Mobile Legends (MLBB)">Mobile Legends: Bang Bang (User ID + Zone)</option>
+              <option value="PUBG Mobile">PUBG Mobile (Player ID)</option>
+              <option value="Roblox">Roblox (Robux / Gift Card)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>${lang === 'lo' ? 'ລະຫັດຜູ້ຫຼິ້ນ (UID / ID ເກມ)' : 'รหัสผู้เล่น (UID / ID เกม)'}</label>
+            <input type="text" id="dynField2" class="input-field" placeholder="123456789 (1234)" />
+          </div>
+        `;
+      }
 
-    return { base, fee, totalThb, totalLak };
-  }
-
-  function copyText(text, btnId) {
-    navigator.clipboard.writeText(text);
-    const btn = document.getElementById(btnId);
-    btn.innerText = I18N[currentLang].copied;
-    setTimeout(() => { btn.innerText = I18N[currentLang].copyBtn; }, 2000);
-  }
-
-  function sendOrder(channel) {
-    const calc = calculatePrice();
-    if (!calc) {
-      alert(I18N[currentLang].alertEmpty);
-      return;
+      document.getElementById('thbInput').value = '';
+      calculateModalPrice();
+      document.getElementById('serviceModal').classList.add('open');
     }
 
-    const detail = document.getElementById('orderDetail').value.trim() || "-";
-    const orderId = "TLH-" + Math.floor(1000 + Math.random() * 9000);
-    const msg = `🧾 ORDER: ${orderId}\n` +
-                `📌 บริการ: ${selectedServiceKey}\n` +
-                `💱 เรตที่คำนวณ: 1 THB = ${SYSTEM.CURRENT_RATE} LAK\n` +
-                `💵 ยอดต้นทาง: ${calc.base} THB\n` +
-                `➕ ค่าบริการ: ${calc.fee} THB\n` +
-                `💰 ยอดชำระกีบ: ${calc.totalLak.toLocaleString()} LAK\n` +
-                `📝 รายละเอียด: ${detail}\n` +
-                `ขอเลขบัญชีโอนเงินครับ`;
-
-    if (channel === 'whatsapp') {
-      const encoded = encodeURIComponent(msg);
-      window.open(`https://wa.me/${SYSTEM.WHATSAPP}?text=${encoded}`, '_blank');
-    } else {
-      // สำหรับ LINE ส่วนตัว: คัดลอกข้อความออเดอร์ให้อัตโนมัติแล้วเปิดหน้าเพิ่มเพื่อน werfot11 ทันที
-      navigator.clipboard.writeText(msg);
-      alert(I18N[currentLang].lineCopiedNotice);
-      window.open(`https://line.me/ti/p/~${SYSTEM.LINE_ID}`, '_blank');
+    function closeServiceModal() {
+      document.getElementById('serviceModal').classList.remove('open');
     }
-  }
 
-  // เริ่มทำงานทันทีที่เปิดเว็บ
-  fetchLiveRate();
-</script>
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'serviceModal') closeServiceModal();
+    }
+
+    function calculateModalPrice() {
+      const base = parseFloat(document.getElementById('thbInput').value) || 0;
+      if (base <= 0) {
+        document.getElementById('valSummaryBase').innerText = "0 THB";
+        document.getElementById('valSummaryFee').innerText = "0 THB";
+        document.getElementById('valSummaryLak').innerText = "0 LAK";
+        return null;
+      }
+
+      let fee = base <= 300 ? 25 : (base <= 1000 ? 45 : Math.ceil(base * 0.05));
+      const totalThb = base + fee;
+      const totalLak = Math.ceil((totalThb * SYSTEM.RATE) / 1000) * 1000;
+
+      document.getElementById('valSummaryBase').innerText = `${base.toLocaleString()} THB`;
+      document.getElementById('valSummaryFee').innerText = `${fee.toLocaleString()} THB`;
+      document.getElementById('valSummaryLak').innerText = `${totalLak.toLocaleString()} LAK`;
+      return { base, fee, totalLak };
+    }
+
+    function submitOrder(channel) {
+      const calc = calculateModalPrice();
+      if (!calc) {
+        alert(TEXT[lang].alertEmpty);
+        return;
+      }
+
+      const f1 = document.getElementById('dynField1')?.value || "-";
+      const f2 = document.getElementById('dynField2')?.value || "-";
+      const detail = `${f1} | ${f2}`;
+      const orderId = "TLH-" + Math.floor(1000 + Math.random() * 9000);
+
+      if (SCRIPT_URL && !SCRIPT_URL.includes("PASTE_YOUR")) {
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            orderId,
+            service: activeService,
+            baseThb: calc.base,
+            feeThb: calc.fee,
+            totalLak: calc.totalLak,
+            rate: SYSTEM.RATE,
+            detail
+          })
+        }).catch(() => {});
+      }
+
+      const msg = `ORDER: ${orderId}\n` +
+                  `บริการ: ${activeService}\n` +
+                  `รายละเอียด: ${detail}\n` +
+                  `ยอดต้นทาง: ${calc.base} THB (+ค่าบริการ ${calc.fee} THB)\n` +
+                  `ยอดโอนกีบ: ${calc.totalLak.toLocaleString()} LAK (เรต ${SYSTEM.RATE})\n` +
+                  `แจ้งโอน / ขอรับเลขบัญชีครับ`;
+
+      if (channel === 'whatsapp') {
+        window.open(`https://wa.me/${SYSTEM.WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+      } else {
+        navigator.clipboard.writeText(msg);
+        window.open(`https://line.me/ti/p/~${SYSTEM.LINE_ID}`, '_blank');
+      }
+    }
+
+    async function checkOrderStatus() {
+      const id = document.getElementById('trackInput').value.trim().toUpperCase();
+      const out = document.getElementById('trackResult');
+      if (!id) return;
+
+      out.style.display = "block";
+      out.innerText = lang === 'lo' ? "ກຳລັງຄົ້ນຫາ..." : "กำลังค้นหาข้อมูล...";
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_YOUR")) {
+        out.innerText = "ระบบกำลังเชื่อมต่อฐานข้อมูล (กรุณาใส่ SCRIPT_URL)";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?orderId=${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if (data.found) {
+          out.innerHTML = `<strong>${data.orderId}</strong> (${data.service}) — <strong>${data.status}</strong>`;
+        } else {
+          out.innerText = lang === 'lo' ? "ບໍ່ພົບລະຫັດອໍເດີນີ້" : "ไม่พบรหัสออเดอร์นี้ในระบบ";
+        }
+      } catch (e) {
+        out.innerText = lang === 'lo' ? "ບໍ່ສາມາດເຊື່ອມຕໍ່ໄດ້ໃນຂະນະນີ້" : "ไม่สามารถตรวจสอบได้ในขณะนี้";
+      }
+    }
+
+    loadRate();
+  </script>
 </body>
 </html>
